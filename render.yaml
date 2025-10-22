@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: humanizer-chat-api
+    runtime: python
+    region: oregon # Choose your preferred region
+    plan: free # Options: free, starter, standard, pro, pro plus, pro max, pro ultra
+    branch: master # The git branch to deploy from
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false # Set this in Render dashboard for security
+      - key: PYTHON_VERSION
+        value: 3.11.0
+    healthCheckPath: /
+    autoDeploy: true # Automatically deploy when you push to the branch
